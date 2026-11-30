@@ -1,0 +1,63 @@
+%! TeX program = lualatex
+% The interval [a,b] cut into n sub-intervals of equal width, drawn on its own
+% without a curve: the right-endpoint formula x_i^* = a + i \Delta x is a
+% statement about the subdivision alone, and a graph of f would only add
+% something the formula does not depend on.
+%
+% The formula sits over x_i itself, and the elision between it and a is what
+% keeps it a statement about every i rather than about the few ticks drawn.
+%
+% Plain TikZ rather than a pgfplots axis: there is no function to sample, and
+% a bare number line is shorter to say directly.  Positions are chosen so the
+% drawn ticks sit a unit apart and the two gaps carry the \cdots.
+\documentclass[tikz, crop]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+\usetikzlibrary{decorations.pathreplacing}
+
+\begin{document}
+\begin{tikzpicture}[x=0.85cm, y=0.85cm]
+  % the line, in three pieces so the elisions sit in the gaps
+  \draw[thick] (-0.6,0) -- (3.55,0);
+  \draw[thick] (5.45,0) -- (7.55,0);
+  \draw[thick] (8.45,0) -- (10.6,0);
+  \node[font=\footnotesize] at (4.5,0) {\(\cdots\)};
+  \node[font=\footnotesize] at (8.0,0) {\(\cdots\)};
+
+  % the i-th sub-interval, the one the formula is about
+  \draw[main, very thick] (6,0) -- (7,0);
+
+  % division points
+  \foreach \x in {0,1,2,3,6,7,9,10} {
+    \draw[thin] (\x,-0.13) -- (\x,0.13);
+  }
+
+  % every division point except a is the right endpoint of a sub-interval,
+  % so the right-endpoint rule samples at all of them
+  \foreach \x in {1,2,3,6,7,9,10} {
+    \fill[attn] (\x,0) circle[radius=2.6pt];
+  }
+
+  % labels under the ticks
+  \node[below, font=\scriptsize] at (0,-0.18) {\(x_{0}\)};
+  \node[below, font=\scriptsize] at (1,-0.18) {\(x_{1}\)};
+  \node[below, font=\scriptsize] at (2,-0.18) {\(x_{2}\)};
+  \node[below, font=\scriptsize] at (3,-0.18) {\(x_{3}\)};
+  \node[below, font=\scriptsize] at (6,-0.18) {\(x_{i-1}\)};
+  \node[below, font=\scriptsize, text=main] at (7,-0.18) {\(x_{i}\)};
+  \node[below, font=\scriptsize] at (9,-0.18) {\(x_{n-1}\)};
+  \node[below, font=\scriptsize] at (10,-0.18) {\(x_{n}\)};
+
+  % a and b above the two ends, so they do not read as points of their own
+  \node[above, font=\footnotesize] at (0,0.16) {\(a\)};
+  \node[above, font=\footnotesize] at (10,0.16) {\(b\)};
+
+  % the formula sits over the point it names
+  \node[above, font=\footnotesize, text=main] at (7,0.45) {\(x_{i} = a + i \Delta x\)};
+
+  % the width of one sub-interval
+  \draw[decorate, decoration={brace, amplitude=3pt, mirror}] (0,-0.75) -- (1,-0.75);
+  \node[below, font=\scriptsize] at (0.5,-0.95) {\(\Delta x = \frac{b-a}{n}\)};
+\end{tikzpicture}
+\end{document}

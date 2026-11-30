@@ -1,8 +1,88 @@
 %! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
 \begin{document} \section{Integration strategies}
+Recall the limit definition of a generic definite integral 
+\[
+  \int_{a}^{b} f(x) \;dx = \hspace{4in}
+\]
 
-\begin{exercise} \label{ex:choose-substitution}
+To quickly write down the limit definitions of a definite integral, use right-endpoint approximation by choosing \(x_{i}^{*} = a + i \Delta x\) and sum from \(i=1\) to \(n\). The sketch explains this choice. Please be warned that rote memorization without understanding often leads to false memory.
+
+\begin{figure}[H]
+  \centering
+
+  \includestandalone{../standalones/plot-right-endpoints}
+\end{figure}
+
+\begin{exercise}
+  Which integral is defined by \(\lim_{n \to \infty} \sum_{i=1}^{n} \left( \frac{48 i^{3}}{n^{4}} + \frac{2}{n} \right)\)?
+
+  \begin{enumerate}[label=\Alph*.]
+    \item \(\displaystyle\int_{0}^{2} \left( 48x^{3} + 2 \right) \;dx\)
+    \item \(\displaystyle\int_{0}^{2} \left( 3x^{3} + 1 \right) \;dx\)
+    \item \(\displaystyle\int_{0}^{2} \left( 24x^{3} + 1 \right) \;dx\)
+    \item \(\displaystyle 2\int_{0}^{2} \left( 3x^{3} + 1 \right) \;dx\)
+    \item \(\displaystyle\int_{0}^{1} \left( 3x^{3} + 1 \right) \;dx\)
+  \end{enumerate}
+
+  \blanks*
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Which integral is defined by 
+  \(\lim_{n \to \infty} \sum_{i=1}^{n} \left( \frac{27 i^{2}}{n^{3}} + \frac{18 i}{n^{2}} \right)\)?
+
+  \begin{enumerate}[label=\Alph*.]
+    \item \(\displaystyle\int_{0}^{1} \left( x^{2} + 2x \right) \;dx\)
+    \item \(\displaystyle\int_{0}^{3} \left( x^{2} + 2x \right) \;dx\)
+    \item \(\displaystyle\int_{0}^{3} \left( 9x^{2} + 6x \right) \;dx\)
+    \item \(\displaystyle\int_{0}^{3} \left( 27x^{2} + 18x \right) \;dx\)
+    \item \(\displaystyle 3\int_{0}^{3} \left( x^{2} + 2x \right) \;dx\)
+  \end{enumerate}
+
+  \blanks*
+\end{exercise}
+\clearpage
+
+Here are some fast and loose rules of thumb for choosing a substitution in integration. They are only for simple integrals in this course and should not be applied to complex problems in Calc 1301B/1501B.
+
+\begin{itemize}
+  \item If you see \(e^{\text{something}}\), try choosing \(u = (\text{the exponent of \(e\)})\).
+  \item If you see \(\sqrt[n]{\text{something}}\), try choosing \(u = (\text{everything under the root})\).
+  \item If you see \(\ln(x)\), try choosing \(u = \ln(x)\).
+  \item If you see \(\text{trig}(\text{something})\), try choosing \(u = (\text{everything inside the trig function})\).
+\end{itemize}
+\begin{exercise}
+  Evaluate the following integrals.
+
+  \begin{multicols}{2}
+    \begin{enumerate}[wide, label=(\alph*)]
+      \item \(\int_{1}^{2} \frac{e^{\sqrt{x}}}{\sqrt{x}} \;dx\)
+      \item \(\int_{1}^{2} \sqrt[3]{3x - 1} \;dx\)
+    \end{enumerate}
+  \end{multicols}
+
+  \blanks*
+\end{exercise}
+\clearpage
+
+\begin{exercise}
+  Evaluate the following integrals.
+
+  \begin{multicols}{3}
+    \begin{enumerate}[wide, label=(\alph*)]
+      \item \(\int \frac{1}{x\ln(x)} \;dx\)
+      \item \(\int \frac{(\ln(x))^{3}}{x} \;dx\)
+      \item \(\int_{e}^{e^{5}} \frac{1}{3x\sqrt{\ln(x) + 1}} \;dx\)
+    \end{enumerate}
+  \end{multicols}
+
+  \blanklines{45}
+\end{exercise}
+\clearpage
+
+\begin{exercise}
   Evaluate the following integrals.
 
   \begin{multicols}{3}
@@ -14,91 +94,29 @@
     \end{enumerate}
   \end{multicols}
 
-  \blanklines{50}
+  \blanks*
 \end{exercise}
 \clearpage
 
+\begin{exercise} \label{ex:volume-exponential-strip}
+  Let \(R\) be the finite region bounded by \(y = e^{2x}\), \(y = 0\), \(x=1\) and \(x=3\).
 
-\begin{exercise}
-  Evaluate the following integrals.
+  \begin{enumerate}
+    \item Express the volume of the solid of revolution obtained by rotating \(R\) about the \(x\)-axis as a definite integral.  Evaluate this integral.
 
-  \begin{multicols}{3}
-    \begin{enumerate}[wide, label=(\alph*)]
-      \item \(\int \tan(x)\sec(x) \;dx\)
-      \item \(\int_{0}^{-\pi/4} \cos(x)\sin(x) \;dx\)
-      \item \(\int_{0}^{\pi/4} \cos(\sin(2x))\cos(2x) \;dx\)
-    \end{enumerate}
-  \end{multicols}
+      \blanks*
 
-  \blanklines{45}
-\end{exercise}
-\clearpage
+    \item Express the volume of the solid of revolution obtained by rotating \(R\) about the \(y\)-axis as a definite integral.
 
-\begin{exercise}
-  Evaluate the following integrals.
-
-  \begin{multicols}{3}
-    \begin{enumerate}[wide, label=(\alph*)]
-      \item \(\int x^{3} \sqrt{1 + x^{2}} \;dx\)
-      \item \(\int_{e}^{e^{2}} \frac{1}{x \ln(x)} \;dx\)
-      \item \(\int \frac{x^{2} + 1}{x - 1} \;dx\)
-    \end{enumerate}
-  \end{multicols}
-
-  \blanklines{45}
-\end{exercise}
-\clearpage
-
-\begin{exercise}
-  Evaluate the following integrals.
-
-  \begin{multicols}{3}
-    \begin{enumerate}[wide, label=(\alph*)]
-      \item \(\int \frac{1}{\sqrt{1 - x}} \;dx\)
-      \item \(\int \frac{1}{\sqrt{1 - x^{2}}} \;dx\)
-      \item \(\int \frac{\sec(x)\tan(x)}{\sqrt{\sec^{2}(x) - 1}} \;dx\) \updatenote{The radicand had \(1\) and \(\sec^{2}(x)\) swapped: \(1 - \sec^{2}(x) \le 0\) always (since \(\sec^{2}(x) \ge 1\)), so the square root was never real. Swapping to \(\sec^{2}(x) - 1 = \tan^{2}(x)\) (Pythagorean identity) makes the integral real-valued and solvable.}
-    \end{enumerate}
-  \end{multicols}
-
-  \blanklines{45}
-\end{exercise}
-\clearpage
-
-\begin{exercise}
-  Evaluate the following integrals.
-
-  \begin{multicols}{3}
-    \begin{enumerate}[wide, label=(\alph*)]
-      \item \(\int \frac{e^{x} + e^{-x}}{e^{-x}} \;dx\)
-      \item \(\int 2^{x^{2}} x \;dx\)
-      \item \(\int 3^{x} \;dx\)
-    \end{enumerate}
-  \end{multicols}
-
-  \blanklines{45}
-\end{exercise}
-\clearpage
-
-\begin{exercise}
-  Express the volume of a unit sphere obtained by rotating the semicircle \(y = \sqrt{1 - x^{2}}\) about the \(x\)-axis as an integral.
-
-  Repeat the exercise by expressing the volume of a unit sphere obtained by rotating the ``sideways'' semicircle \(x = \sqrt{1 - y^{2}}\) about the \(y\)-axis as an integral. \updatenote{Added "about the \(y\)-axis", which had been dropped (needed to match the parallel first part, and to specify the solid unambiguously).}
-
-  \blanklines{50}
-\end{exercise}
-\clearpage
-
-\begin{exercise} \label{ex:volume-sqrt-x-about-y-axis}
-  Find the volume of the solid obtained by rotating the region bounded by \(y = \sqrt{x}\), \(x = 4\), \(x=1\) and \(y = 0\) about the \(y\)-axis. \updatenote{Removed the stray "the" before "\(y=0\)" for consistency with the other boundary curves listed.}
-
-  \blanklines{50}
+      \blanks*
+  \end{enumerate}
 \end{exercise}
 \clearpage
 
 \begin{exercise} \label{ex:volume-two-curves-about-y-axis}
   Find the volume of the solid obtained by rotating the region bounded by \(y = (x-1)^{2}\), \(y = \sqrt{x-1}\) about the \(y\)-axis.
 
-  \blanklines{50}
+  \blanks*
 \end{exercise}
 \clearpage
 

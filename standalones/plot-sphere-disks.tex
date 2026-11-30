@@ -1,0 +1,88 @@
+%! TeX program = lualatex
+\documentclass[tikz, crop]{standalone}
+\input{../typography.tex.preamble}
+\input{../tikz.tex.preamble}
+
+% tikz.tex.preamble sets trig format=rad for pgfplots, and that setting reaches
+% pgfmath, so TikZ's own arc angles would be read as radians.  These pictures
+% are plain TikZ and give their angles in degrees.
+\pgfplotsset{trig format=deg}
+
+% A sphere of radius 1 approximated by n disks of equal thickness, drawn four
+% times with n = 4, 8, 16 and 32 so that the sequence shows the approximation
+% improving.  Each disk takes its radius from the midpoint of its slab, which
+% avoids the degenerate zero-radius disk that the endpoint rules produce at the
+% poles.
+%
+% The picture is line art with white fills -- no shading, no pgfplots surface --
+% so that it stays legible on a printed page.
+%
+% Projection: the axis of revolution runs left to right across the page and the
+% viewer sits a little to the right of it.  A circle perpendicular to that axis
+% therefore projects to an ellipse whose horizontal semi-axis is \kk times its
+% vertical one, and the right-hand face of each disk is the one we see.  The
+% disks are painted left to right, so each disk covers the one behind it.
+\def\kk{0.25}
+
+\newcommand{\diskstack}[1]{%
+  \pgfmathsetmacro{\dx}{2/#1}%
+  \foreach \i in {1,...,#1} {
+    \pgfmathsetmacro{\xa}{-1 + (\i-1)*\dx}
+    \pgfmathsetmacro{\xb}{\xa + \dx}
+    \pgfmathsetmacro{\xm}{(\xa + \xb)/2}
+    \pgfmathsetmacro{\rr}{sqrt(1 - \xm*\xm)}
+    \pgfmathsetmacro{\hw}{\kk*\rr}
+    % the barrel: near half of the right face, back half of the left face
+    \filldraw[fill=white, draw=black!55, thin]
+      (\xa,\rr) -- (\xb,\rr)
+      arc[start angle=90, end angle=-90, x radius=\hw, y radius=\rr]
+      -- (\xa,-\rr)
+      arc[start angle=-90, end angle=-270, x radius=\hw, y radius=\rr]
+      -- cycle;
+    % the right face, which points towards the viewer and is seen in full
+    \draw[thin, black!55] (\xb,0) ellipse [x radius=\hw, y radius=\rr];
+  }
+}
+
+% The region that was revolved: the upper semicircle, with each disk shown as
+% the rectangle of width \dx and height r that sweeps it out.  Drawn directly
+% below the solid and on the same horizontal scale, so every rectangle sits
+% under the disk it came from.
+\newcommand{\crosssection}[1]{%
+  \pgfmathsetmacro{\dx}{2/#1}%
+  \foreach \i in {1,...,#1} {
+    \pgfmathsetmacro{\xa}{-1 + (\i-1)*\dx}
+    \pgfmathsetmacro{\xb}{\xa + \dx}
+    \pgfmathsetmacro{\xm}{(\xa + \xb)/2}
+    \pgfmathsetmacro{\rr}{sqrt(1 - \xm*\xm)}
+    \draw[thin, black!55] (\xa,0) rectangle (\xb,\rr);
+  }
+  \draw[very thick, main] (-1,0) arc[start angle=180, end angle=0, radius=1];
+  % the tallest rectangle falls short of y = 1 by an amount that depends on n,
+  % so pin the box here too and keep the pages the same height
+  \path (-1.45,0) rectangle (1.45,1.02);
+}
+
+\newcommand{\spherepage}[1]{%
+  \begin{tikzpicture}[scale=1.4]
+    \draw[thin, black!40] (-1.45,0) -- (1.45,0);
+    \diskstack{#1}
+    % the disks stop just short of y = \pm 1, and by different amounts for
+    % different n, so pin the box to keep the three pages the same height
+    \path (-1.45,-1) rectangle (1.45,1.02);
+    \begin{scope}[shift={(0,-2.4)}]
+      \draw[thin, black!40] (-1.45,0) -- (1.45,0);
+      \crosssection{#1}
+    \end{scope}
+  \end{tikzpicture}%
+}
+
+\begin{document}
+\spherepage{4}
+
+\spherepage{8}
+
+\spherepage{16}
+
+\spherepage{32}
+\end{document}

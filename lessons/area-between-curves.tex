@@ -1,39 +1,96 @@
 %! TeX program = lualatex
 \documentclass[../main.tex]{subfiles}
 \begin{document} \section{Area between curves}
-To calculate the area between two curves, \hlmain{use definite integrals as a language to describe the desired area and evaluate the resulting definite integral.} In such problems, \hlsupp{area means total area.}
+A finite region in the \(xy\)-plane can be used to represent a desirable quantity.  We develop formulas to calculate its area.
+
 \begin{figure}[H]
+  \centering
+
   \includestandalone[page=1]{../standalones/plot-area-between-curves}
-  % \includestandalone[page=2]{../standalones/plot-area-between-curves}
-  % \includestandalone[page=3]{../standalones/plot-area-between-curves}
+  \qquad
+  \includestandalone[page=2]{../standalones/plot-area-between-curves}
+  \qquad
+  \includestandalone[page=3]{../standalones/plot-area-between-curves}
 \end{figure}
 
-% \begin{example}
-%   Set up a definite integral representing the area of the region between two curves \hlmain{\(y = f(x)\)} and \hlsupp{\(y = g(x)\)} and between lines \(x = -2\) and \(x = 1\).
-%
-%   \blanklines{35}
-% \end{example}
+\begin{thm}
+  The (total) area of the finite region bounded between two curves is
+  \begin{align}
+    \text{area} &= \int_{\text{left bound}}^{\text{right bound}} \underbrace{\hlmain{\left( \text{upper curve} \right)}}_{\text{as a function of \(x\)}} - \underbrace{\hlsupp{\left( \text{lower curve} \right)}}_{\text{as a function of \(x\)}} \;dx, \label{eq:area-between-curves-dx} \\
+                &\text{or} \notag \\
+    \text{area} &= \int_{\text{bottom bound}}^{\text{top bound}} \underbrace{\hlmain{\left( \text{right curve} \right)}}_{\text{as a function of \(y\)}} - \underbrace{\hlsupp{\left( \text{left curve} \right)}}_{\text{as a function of \(y\)}} \;dy. \label{eq:area-between-curves-dy}
+  \end{align}
 
-% \begin{example}
-%   Find the area bounded between \(\sin(x)\) and \(\cos(x)\) over the interval \([0, \pi]\).
-%
-%   \includestandalone[page=4]{../standalones/plot-area-between-curves}
-%
-%   \blanklines{25}
-% \end{example}
-% \clearpage
+  The two curves must not change their relative positions over the interval of integration.
 
-% What if there is no sketch?
+  You can use a test point to find the relative positions of the curves. If \(f(a) > g(a)\) at some point \(a\) in an interval where the curves do not cross, then \(f\) is above \(g\) throughout that interval. 
+
+  \textbook{Theorem~6.1 on page 625 and Theorem~6.3 on page 631; Theorem~6.2 on page 627 for curves that cross}
+\end{thm}
+
+\begin{figure}[H]
+  \centering
+
+  \includestandalone[page=7]{../standalones/plot-area-between-curves}
+  \qquad
+  \includestandalone[page=8]{../standalones/plot-area-between-curves}
+  \qquad
+  \includestandalone[page=9]{../standalones/plot-area-between-curves}
+\end{figure}
+\clearpage
+
+\faStar{} Sketching is the best way to figure out how to apply the formulas.
+
 \begin{example}
-  Find the area of the region enclosed by the curves \(y = x^{2}\) and \(y = x^{3} - 2x\).
+  Let \(R\) denote the finite region enclosed by the curves \(y = x^{2}\) and \(y = x\).
 
-  \blanklines{30}
+  \begin{enumerate}
+    \item Express \(\text{area}(R)\) as a definite integral in \(x\), i.e., use Equation~\eqref{eq:area-between-curves-dx}.
+      \blanks*
+
+    \item Express \(\text{area}(R)\) as a definite integral in \(y\), i.e., use Equation~\eqref{eq:area-between-curves-dy}.
+      \blanks*
+  \end{enumerate}
+
 \end{example}
 \clearpage
 
-\begin{exercise}
-  Find the area of the region bounded by the graphs of \(-2x + 1\) and \(x^{2}\). \updatenote{"the area of bounded by" corrected to "the area of the region bounded by".}
+\begin{example}
+  Which integral represents the area of the finite region enclosed by \(y = \sqrt{x}\), \(y = 2 - x\) and \(y = 0\)?
 
-  \blanklines{45}
+  \begin{enumerate}[label=\Alph*.]
+    \item \(\displaystyle\int_{0}^{1} \left( y^{2} - (2 - y) \right) \;dy\)
+    \item \(\displaystyle\int_{0}^{1} \left( (2 - y) - y^{2} \right) \;dy\)
+    \item \(\displaystyle\int_{0}^{1} \left( \sqrt{y} - (2 - y) \right) \;dy\)
+    \item \(\displaystyle\int_{0}^{2} \left( (2 - y) - y^{2} \right) \;dy\)
+    \item \(\displaystyle\int_{0}^{2} \left( (2 - x) - \sqrt{x} \right) \;dx\)
+  \end{enumerate}
+
+  \blanks*
+\end{example}
+\clearpage
+
+Remember that the two curves must not change their relative positions; otherwise, we get net area instead of (total) area.  Therefore, if the two curves cross \hlattn{strictly between the left/right or top/bottom bounds}, then we must split at each crossing and describe the area one interval at a time.
+
+\begin{exercise}
+  Find the area of the finite region bounded by \(y = \sin(x)\), \(y = \cos(x)\), \(x = 0\) and \(x = \pi\).
+
+  \blanks*
 \end{exercise}
+\clearpage
+
+\begin{exercise}
+  Let \(R\) denote the finite region bounded by \(y = 1\), \(y = \ln(x) + 1\), \(x = 1\) and \(x = e^{2}\).
+
+  \begin{enumerate}[wide]
+    \item Express \(\text{area}(R)\) as a definite integral in \(x\).
+
+      \blanks*
+
+    \item Express \(\text{area}(R)\) as a definite integral in \(y\).
+
+      \blanks*
+  \end{enumerate}
+\end{exercise}
+\clearpage
 \end{document}

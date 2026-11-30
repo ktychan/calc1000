@@ -5,33 +5,75 @@
 
 
 \pgfplotsset{
+  % the picture sits in the first quadrant: the curves of the original sketch
+  % carried three units to the right, so both bounds have positive abscissae
+  % and neither dashed bound line lands on the vertical axis.
   area between curves motivation/.style = {
     basic curve,
-    width={200pt},
-    xmin={-2}, xmax={1},
-    ymin={ 0}, ymax={4},
+    axis equal image=false,
+    x={26pt}, y={26pt},
+    xmin={0}, xmax={4},
+    ymin={0}, ymax={4},
     enlargelimits,
+    clip=false,
     grid=none,
-  }
+  },
+  % the same motivation read sideways: the curves of pages 1--3 reflected in the
+  % line y = x, so the picture is identical and only the roles change.  Both
+  % branches stay to the right of the vertical axis, so "area to the left of the
+  % right curve" minus "area to the left of the left curve" makes sense, and
+  % f stays right of g throughout (e^y - sin(y) has its minimum 1 at y = 0,
+  % comfortably above the 0.5 gap between the constants).
+  % the unit length is pinned rather than left to width + axis equal image, so
+  % that one unit here is one unit on pages 1--3 (26pt, recovered from their
+  % cropped size) and the two rows read at the same scale.
+  area between curves motivation dy/.style = {
+    basic curve,
+    axis equal image=false,
+    x={26pt}, y={26pt},
+    xmin={0}, xmax={4},
+    ymin={0}, ymax={4},
+    enlargelimits,
+    clip=false,
+    grid=none,
+  },
 }
+
+% The bounds of the region, drawn dashed all the way to the axis so that the
+% interval of integration is visible on the axis itself.  Each dashed line
+% stops at the outermost curve present in that picture: the upper curve on
+% pages 1--3, the right curve on pages 7--9.
+\tikzset{bound/.style = {dashed, thin, black!60}}
+% the labels sit on top of the bound lines, so they mask them out
+\tikzset{curve label/.style = {fill=white, inner sep=1.2pt}}
+\def\fleft{1.1353}  % f at the lower bound, 1 + e^{-2}
+\def\fright{3.7183} % f at the upper bound, 1 + e
+\def\gleft{0.5907}  % g at the lower bound, 1.5 + sin(-2)
+\def\gright{2.3415} % g at the upper bound, 1.5 + sin(1)
 
 \begin{document}
 \begin{tikzpicture}
   \begin{axis}[area between curves motivation]
-    \addplot [very thick, domain=-2:1, main]    {1+exp(x)} node[above] {\color{main} $f(x)$};
-    \addplot [very thick, domain=-2:1, supp] {1.5+sin(x)} node[below] {\color{supp} $g(x)$};
+    \draw[bound] (axis cs:1,0) -- (axis cs:1,\fleft);
+    \draw[bound] (axis cs:4,0) -- (axis cs:4,\fright);
+    \addplot [very thick, domain=1:4, main]    {1+exp(x-3)} node[right] {\color{main} $f(x)$};
+    \addplot [very thick, domain=1:4, supp] {1.5+sin(x-3)} node[right] {\color{supp} $g(x)$};
   \end{axis}
 \end{tikzpicture}
 
 \begin{tikzpicture}
   \begin{axis}[area between curves motivation]
-    \addplot [very thick, domain=-2:1, main]    {1+exp(x)} node[above] {\color{main} $f(x)$};
+    \draw[bound] (axis cs:1,0) -- (axis cs:1,\fleft);
+    \draw[bound] (axis cs:4,0) -- (axis cs:4,\fright);
+    \addplot [very thick, domain=1:4, main]    {1+exp(x-3)} node[right] {\color{main} $f(x)$};
   \end{axis}
 \end{tikzpicture}
 
 \begin{tikzpicture}
   \begin{axis}[area between curves motivation]
-    \addplot [very thick, domain=-2:1, supp] {1.5+sin(x)} node[below] {\color{supp} $g(x)$};
+    \draw[bound] (axis cs:1,0) -- (axis cs:1,\gleft);
+    \draw[bound] (axis cs:4,0) -- (axis cs:4,\gright);
+    \addplot [very thick, domain=1:4, supp] {1.5+sin(x-3)} node[right] {\color{supp} $g(x)$};
   \end{axis}
 \end{tikzpicture}
 
@@ -61,6 +103,78 @@
     \addplot [very thick, domain=-3:6] {sqrt(2*x+6)};
     \addplot [very thick, domain=-3:2] {-sqrt(2*x+6)};
     \addplot [very thick, domain=-2:6] {x - 1};
+  \end{axis}
+\end{tikzpicture}
+
+% ---------------------------------------------------------------------
+% Page 6 -- the region enclosed by y = sqrt(x), y = 2 - x and the horizontal
+% axis, for the example in lessons/area-between-curves.tex.  The two curves
+% meet at (1,1) and the line reaches the axis at (2,0).  The upper curve
+% changes at x = 1, so a description in x needs two integrals,
+%
+%   int_0^1 sqrt(x) dx + int_1^2 (2 - x) dx = 2/3 + 1/2 = 7/6,
+%
+% whereas in y the left curve is x = y^2 and the right curve is x = 2 - y all
+% the way up, so one integral does it:
+%
+%   int_0^1 ((2 - y) - y^2) dy = 2 - 1/2 - 1/3 = 7/6.
+%
+% The edges are labelled in the usual y = ... form, riding on the curves
+% themselves: turning them around is the step the reader is meant to take.
+% The ticks at x = 1, 2 and y = 1 give the corners, so they carry no
+% coordinate labels.  Equal 1.6cm units, included at natural size.
+\begin{tikzpicture}
+  \begin{axis}[
+    basic curve,
+    axis equal image=false,
+    x=1.6cm, y=1.6cm,
+    xmin=-0.5, xmax=2.5, ymin=-0.4, ymax=1.6,
+    xtick={1,2}, ytick={1},
+    grid=none,
+    clip=false,
+    samples=60,
+    ]
+    % one fill for the whole region, so no seam shows at x = 1 where the two
+    % boundary pieces meet; 201 samples on [0,2] puts a sample exactly on the
+    % corner and keeps the steep start of sqrt smooth
+    \addplot[draw=none, fill=main, fill opacity=0.1, domain=0:2, samples=201]
+      {min(sqrt(x), 2-x)} \closedcycle;
+    \addplot[very thick, domain=0:1, samples=200] {sqrt(x)}
+      node[pos=0.65, above, sloped] {\(y = \sqrt{x}\)};
+    \addplot[very thick, domain=1:2] {2-x}
+      node[pos=0.5, above, sloped] {\(y = 2 - x\)};
+    \draw[very thick] (axis cs:0,0) -- (axis cs:2,0);
+  \end{axis}
+\end{tikzpicture}
+
+% ---------------------------------------------------------------------
+% Pages 7--9 -- the companion to pages 1--3 for integration with respect to y.
+% Same two functions, now read as x = f(y) and x = g(y), so the region between
+% them is swept by horizontal slices and the area is (area left of f) minus
+% (area left of g).  The parameter is the vertical coordinate, hence the
+% (expression, expression) form with the domain running over y.
+\begin{tikzpicture}
+  \begin{axis}[area between curves motivation dy]
+    \draw[bound] (axis cs:0,1) -- (axis cs:\fleft,1);
+    \draw[bound] (axis cs:0,4) -- (axis cs:\fright,4);
+    \addplot [very thick, domain=1:4, main]    ({1+exp(x-3)},   {x}) node[above] {\color{main} \(f(y)\)};
+    \addplot [very thick, domain=1:4, supp] ({1.5+sin(x-3)}, {x}) node[above] {\color{supp} \(g(y)\)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[area between curves motivation dy]
+    \draw[bound] (axis cs:0,1) -- (axis cs:\fleft,1);
+    \draw[bound] (axis cs:0,4) -- (axis cs:\fright,4);
+    \addplot [very thick, domain=1:4, main]    ({1+exp(x-3)},   {x}) node[above] {\color{main} \(f(y)\)};
+  \end{axis}
+\end{tikzpicture}
+
+\begin{tikzpicture}
+  \begin{axis}[area between curves motivation dy]
+    \draw[bound] (axis cs:0,1) -- (axis cs:\gleft,1);
+    \draw[bound] (axis cs:0,4) -- (axis cs:\gright,4);
+    \addplot [very thick, domain=1:4, supp] ({1.5+sin(x-3)}, {x}) node[above] {\color{supp} \(g(y)\)};
   \end{axis}
 \end{tikzpicture}
 \end{document}
