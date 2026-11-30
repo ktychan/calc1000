@@ -1751,13 +1751,13 @@
 \end{poll}
 
 \begin{poll}
-  Example 12.1. What is the rate of change for \(F(x)\) over the interval \((1,5)\)?
+  Example 12.1. What is the rate of change for \(F(x) = \int_{0}^{x} \text{cashflow}(t) \;dt\) over the interval \((1,5)\)?
 
   \begin{minipage}{0.4\textwidth}
     \begin{enumerate}
       \item \(F'(x) = 0\)
       \item \(F'(x) = 1\)
-      \item \(F'(x) = x\)
+      \item \(F'(x) = 3\)
       \item \(F'(x) = 3x\)
       \item I am not sure
     \end{enumerate}
@@ -1921,19 +1921,22 @@
 \section{Applications of integration}
 
 \begin{poll}
-  Which integral describes the area of the region enclosed between \(y = x^{2}\) and \(y = x^{3} - 2x\)? Remember area means total area in such problems.
+  Example 13.3. Which integral represents the area of the finite region enclosed by \(y = \sqrt{x}\), \(y = 2 - x\) and \(y=0\)?
 
-  \begin{enumerate}
-    \item \(\int_{-1}^{2} (x^{3} - 2x) - x^{2} \;dx\)
-    \item \(\int_{-1}^{0} (x^{3} - 2x) - x^{2} \;dx + \int_{0}^{2} x^{2} - (x^{3} - 2x) \;dx\)
-    \item
-    \item
-    \item I am not sure.
-  \end{enumerate}
+  \begin{multicols}{2}
+    \begin{enumerate}
+      \item \(\int_{0}^{1} y^{2} - (2 - y) \;dy\)
+      \item \(\int_{0}^{1} (2 - y) - y^{2} \;dy\)
+      \item \(\int_{0}^{1} \sqrt{y} - (2 - y) \;dy\)
+      \item \(\int_{0}^{2} (2 - y) - y^{2} \;dy\)
+      \item \(\int_{0}^{2} (2-x) - \sqrt{x} \;dy\)
+    \end{enumerate}
+  \end{multicols}
+  
 \end{poll}
 
 \begin{poll}
-  What are expressions (plural!) for the area bounded between \(\sin(x)\) and \(\cos(x)\) over \([0, \pi]\)?
+  What are expressions for the area bounded between \(\sin(x)\) and \(\cos(x)\) over \([0, \pi]\)?
 
   \begin{enumerate} \setlength\itemsep{1ex}
     \item \(\int_{0}^{\pi} \sin(x) - \cos(x) \;dx\).
@@ -2016,7 +2019,6 @@
     \item Related rates or optimization.
     \item Fundamentals of integration.
     \item Integration techniques.
-    \item Go through past exams.
   \end{enumerate}
 \end{poll}
 
