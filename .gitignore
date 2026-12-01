@@ -24,6 +24,10 @@ misc
 *.toc
 weeks.csv
 
+# scratch directories LuaTeX makes when it extracts images from a PDF
+# and does not always clean up after itself
+luatex.*/
+
 # beamer files
 *.snm
 *.nav

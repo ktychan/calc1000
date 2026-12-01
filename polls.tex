@@ -1000,7 +1000,6 @@
     \item \emojifont{🤔🤨}
     \end{enumerate}
   \end{multicols}
-  
 \end{poll}
 
 \begin{poll}
@@ -1732,7 +1731,7 @@
 \subsection{Fundamental Theorem of Calculus}
 
 \begin{poll}
-  Example 12.1. Think of \(F(x)\) as your balance on day \(x\). Over which interval is \(F(x)\) decreasing?
+  Example~\ref{main-ex:accumulation-cashflow}. Think of \(F(x)\) as your balance on day \(x\). Over which interval is \(F(x)\) decreasing?
 
   \begin{minipage}{0.4\textwidth}
     \begin{enumerate}
@@ -1751,13 +1750,13 @@
 \end{poll}
 
 \begin{poll}
-  Example 12.1. What is the rate of change for \(F(x)\) over the interval \((1,5)\)?
+  Example~\ref{main-ex:accumulation-cashflow}. What is the rate of change for \(F(x) = \int_{0}^{x} \text{cashflow}(t) \;dt\) over the interval \((1,5)\)?
 
   \begin{minipage}{0.4\textwidth}
     \begin{enumerate}
       \item \(F'(x) = 0\)
       \item \(F'(x) = 1\)
-      \item \(F'(x) = x\)
+      \item \(F'(x) = 3\)
       \item \(F'(x) = 3x\)
       \item I am not sure
     \end{enumerate}
@@ -1771,7 +1770,7 @@
 \end{poll}
 
 \begin{poll}
-  Exercise 12.2. Does \(F(x) = \int_{1}^{x} f(t) \;dt\) have a local maxima at \(x=5\)?
+  Exercise~\ref{main-ex:accumulation-jumps}. Does \(F(x) = \int_{1}^{x} f(t) \;dt\) have a local maxima at \(x=5\)?
 
   \begin{minipage}{0.25\textwidth}
     \begin{enumerate}
@@ -1932,19 +1931,21 @@
 \end{poll}
 
 \begin{poll}
-  Which integral describes the area of the region enclosed between \(y = x^{2}\) and \(y = x^{3} - 2x\)? Remember area means total area in such problems.
+  Example~\ref{main-ex:area-sqrt-x-and-line}. Which integral represents the area of the finite region enclosed by \(y = \sqrt{x}\), \(y = 2 - x\) and \(y=0\)?
 
-  \begin{enumerate}
-    \item \(\int_{-1}^{2} (x^{3} - 2x) - x^{2} \;dx\)
-    \item \(\int_{-1}^{0} (x^{3} - 2x) - x^{2} \;dx + \int_{0}^{2} x^{2} - (x^{3} - 2x) \;dx\)
-    \item
-    \item
-    \item I am not sure.
-  \end{enumerate}
+  \begin{multicols}{2}
+    \begin{enumerate}
+      \item \(\int_{0}^{1} y^{2} - (2 - y) \;dy\)
+      \item \(\int_{0}^{1} (2 - y) - y^{2} \;dy\)
+      \item \(\int_{0}^{1} \sqrt{y} - (2 - y) \;dy\)
+      \item \(\int_{0}^{2} (2 - y) - y^{2} \;dy\)
+      \item \(\int_{0}^{2} (2-x) - \sqrt{x} \;dx\)
+    \end{enumerate}
+  \end{multicols}
 \end{poll}
 
 \begin{poll}
-  What are expressions (plural!) for the area bounded between \(\sin(x)\) and \(\cos(x)\) over \([0, \pi]\)?
+  What are expressions for the area bounded between \(\sin(x)\) and \(\cos(x)\) over \([0, \pi]\)?
 
   \begin{enumerate} \setlength\itemsep{1ex}
     \item \(\int_{0}^{\pi} \sin(x) - \cos(x) \;dx\).
@@ -1964,13 +1965,13 @@
 \end{poll}
 
 \begin{poll}
-  Which integral represents the volume for Exercise~\ref{main-ex:volume-exponential-strip}?
+  In Exercise~\ref{main-ex:volume-exponential-strip}, which integral represents the volume of the solid obtained by rotating \(R\) about the \(y\)-axis?
 
   \begin{enumerate}
-    \item \(\int_{1}^{4} \pi \left( \sqrt{x} \right)^{2} \;dy\).
-    \item \(\int_{1}^{2} \pi \left( \sqrt{x} \right)^{2} - \pi \left( 1 \right)^{2} \;dy\).
-    \item \(\int_{0}^{2} \pi \left( 4 \right)^{2} - \pi \left( y^{2} \right)^{2} \;dy\).
-    \item \(\int_{0}^{1} \pi \left( 4 \right)^{2} - \pi \left( 1 \right)^{2} \;dy + \int_{1}^{2} \pi \left( 4 \right)^{2} - \pi \left( y^{2} \right)^{2} \; dy\).
+    \item \(\int_{0}^{e^{6}} \pi \left( 3 \right)^{2} - \pi \left( \frac{\ln(y)}{2} \right)^{2} \;dy\).
+    \item \(\int_{e^{2}}^{e^{6}} \pi \left( 3 \right)^{2} - \pi \left( \frac{\ln(y)}{2} \right)^{2} \;dy\).
+    \item \(\int_{0}^{e^{2}} \pi \left( 3 \right)^{2} - \pi \left( 1 \right)^{2} \;dy + \int_{e^{2}}^{e^{6}} \pi \left( 3 \right)^{2} - \pi \left( \frac{\ln(y)}{2} \right)^{2} \;dy\).
+    \item \(\int_{1}^{3} \pi \left( e^{2x} \right)^{2} \;dx\).
     \item None of the above.
   \end{enumerate}
 \end{poll}
@@ -2027,7 +2028,6 @@
     \item Related rates or optimization.
     \item Fundamentals of integration.
     \item Integration techniques.
-    \item Go through past exams.
   \end{enumerate}
 \end{poll}
 
