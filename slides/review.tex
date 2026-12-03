@@ -1,0 +1,100 @@
+%! TeX program = lualatex
+\documentclass[../slides.tex]{subfiles}
+\begin{document}
+
+\section{Major topics in Calc 1000A}
+
+\begin{frame}[t] \frametitle{Major topics in fundamentals}
+  \begin{enumerate}
+    \item Absolute values must be rewritten as piecewise functions!
+      \pause
+    \item Limits and l'H\^opital's rule for indeterminate forms
+          \[
+            \frac{0}{0}, \frac{\infty}{\infty},
+            \qquad
+            \underbrace{0 \cdot \infty, \infty - \infty}_{\text{algebra tricks}},
+            \qquad
+            \underbrace{0^{0}, \infty^{0}, 1^{\infty}}_{\text{change base to \(e\) or use \(\ln(\cdots)\)}}.
+          \]
+      \pause
+    \item Continuity and discontinuity
+      \begin{itemize}
+        \item Is a given function continuous?
+        \item Find an unknown to make a piecewise function continuous.
+        \item Intermediate Value Theorem!
+      \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[t] \frametitle{Major topics in differentiation \hfill{\footnotesize\(y = \hlmain{f'(a)} (x - a) + f(a)\)}}
+  \begin{enumerate}
+    \item Differentiability and the equation of a tangent line
+
+    \item Differentiation rules and applications of derivatives
+      \begin{itemize}
+        \item Implicit differentiation (chain rule, Chain Rule, CHAIN RULE!)
+          \begin{itemize}
+            \item Derivative of an inverse function (concretely or abstractly)
+            \item Logarithmic differentiation or changing the base to \(e\)
+            \item Related rates
+          \end{itemize}
+        \item Finding absolute min/max and solving optimization problems
+        \item Derivative tests and finding local min/max
+        \item Curve sketching (the only topic without a webwork exercise)
+      \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[t] \frametitle{Major topics in integration \hfill{\footnotesize \(\int_{a}^{b} (\text{rate of change}) \;dx\)}}
+  \begin{enumerate}
+    \item \(\textstyle\int f(x) \;dx\) and the integration table
+      \begin{itemize}
+        \item Initial-value problems {\footnotesize (use \(f'(x) = (\text{given})\) and \(f(c)=(\text{given})\) to find \(f(x)\))}
+      \end{itemize}
+
+      \pause
+    \item \(\textstyle\int_{a}^{b} f(x) \;dx\), net area and properties {\footnotesize(join/split and flip/reversal)}
+      \begin{itemize}
+        \item Approximations (\(L_{n}\) and \(R_{n}\)) and the limit definition
+      \end{itemize}
+
+      \pause
+    \item Techniques
+      \begin{itemize}
+        \item FTC part 1 for differentiating accumulation functions
+        \item FTC part 2 for evaluating definite integrals
+        \item Substitution for evaluating integrals
+      \end{itemize}
+
+      \pause
+    \item Applications of integration
+      \begin{itemize}
+        \item Area between curves
+        \item Volumes of solids of revolution
+      \end{itemize}
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}[t] \frametitle{Active recall, active recall and ACTIVE RECALL!!!}
+
+  \begin{itemize}
+    \item Review examples, exercises, quizzes, assignments and your midterm.
+
+      \pause
+    \item Be precise with your decision making.
+
+      \pause
+    \item Detail matters. Understand why the posted solutions \emph{have to} use a certain method.
+
+      \pause
+    \item Use past final exams to \hlmain{practise applying theory} and \hlmain{simulate exam writing} (timed, no notes, no music and with some mild distraction).
+      \pause
+
+    \item Compare and contrast similar problems that use different strategies.
+      \pause
+
+    \item Whenever possible, find ways to double check your work \hlmain{without consulting the solution}.
+  \end{itemize}
+\end{frame}
+
+\end{document}

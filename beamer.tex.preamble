@@ -5,6 +5,11 @@
 \setbeamersize{text margin left=.5cm} 
 \setbeamersize{text margin right=.5cm} 
 
+% Lets a section of the deck live in its own file and still build on its own:
+% slides/<name>.tex is \documentclass[../slides.tex]{subfiles}.  subfiles also
+% rewrites the \input paths above when a subfile is compiled from slides/.
+\usepackage{subfiles}
+
 \usepackage[normalem]{ulem}
 \usepackage{enumitem}
 \usepackage{qrcode}

@@ -10,6 +10,14 @@ all: build.pdf slides.pdf polls.pdf
 	cp slides.pdf ${COURSE}_slides.pdf
 	cp polls.pdf ${COURSE}_polls.pdf
 
+# The deck's sections can live in their own subfiles under slides/ (see
+# slides/review.tex).  guidednotes' generic `%.pdf: %.tex` rule only knows
+# about slides.tex, so without this rule an edit to a subfile leaves
+# `make slides.pdf` reporting "up to date".  The recipe passes $< rather than
+# $^ so only the parent file goes to latexmk.
+slides.pdf: slides.tex $(wildcard slides/*.tex)
+	$(call run_latex,$<)
+
 clean:
 	rm -f {*,**/*}.pdf
 	rm -f {*,**/*}.synctex.gz
