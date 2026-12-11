@@ -41,3 +41,15 @@ sections:
       - Thu
       - Fri
     time: 11:30 am to 12:20 pm
+
+# The course's WeBWorK problems are the submodule webwork/ (the problems, their
+# handouts and webwork/course.yml, which says which lessons each unit covers).
+# This section is the term's half: when each unit opens and is due. "make defs"
+# in webwork/ writes the set definitions with these dates. A unit with no date
+# is open for the whole term.
+webwork:
+  # No dates are recorded anywhere for this course's quizzes: add them as
+  #   sets:
+  #     set3:
+  #       open: 2026-09-28
+  #       due: 2026-10-02
