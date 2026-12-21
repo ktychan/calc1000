@@ -11,7 +11,7 @@
 }
 \usepackage{booktabs}
 \usepackage{xr}
-\externaldocument[main-]{.aux/main}
+\externaldocument[main-]{\GNnotesjob}
 
 
 \title{Calculus 1000A}
@@ -158,6 +158,7 @@
 
 \begin{frame}
   \frametitle{Exponentials and logarithms\hfill{\parbox{1.5in}{\footnotesize\raggedleft Equation~\eqref{main-eq:log-formulas}\\on page~\pageref{main-eq:log-formulas}}}}
+  \updatenote{preamble: \textbackslash externaldocument[main-]\{.aux/main\} -> \textbackslash externaldocument[main-]\{\textbackslash GNnotesjob\}; prints the same}
 
   \large
 

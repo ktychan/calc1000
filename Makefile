@@ -1,27 +1,18 @@
 # vim:number
 include ./guidednotes/Makefile
-COURSE="Calc_1000A_$(shell git rev-parse --abbrev-ref HEAD)"
 
 .PHONY: all clean format
 
 .DEFAULT_GOAL := all
-all: build.pdf slides.pdf polls.pdf
-	cp build.pdf ${COURSE}_main.pdf
-	cp slides.pdf ${COURSE}_slides.pdf
-	cp polls.pdf ${COURSE}_polls.pdf
-
-# The deck's sections can live in their own subfiles under slides/ (see
-# slides/review.tex).  guidednotes' generic `%.pdf: %.tex` rule only knows
-# about slides.tex, so without this rule an edit to a subfile leaves
-# `make slides.pdf` reporting "up to date".  The recipe passes $< rather than
-# $^ so only the parent file goes to latexmk.
-slides.pdf: slides.tex $(wildcard slides/*.tex)
-	$(call run_latex,$<)
+all: main-final.pdf slides-final.pdf polls-final.pdf
 
 clean:
-	rm -f {*,**/*}.pdf
-	rm -f {*,**/*}.synctex.gz
-	rm -rf **/.aux build
+	@latexmk -C -silent -rc-report- -jobname=final >/dev/null
+	@latexmk -C -silent -rc-report- -jobname=draft >/dev/null
+	@latexmk -C -silent -rc-report- >/dev/null
+	@cd lessons && latexmk -C -silent -rc-report- >/dev/null
+	@cd appendix && latexmk -C -silent -rc-report- >/dev/null
+	rm -rf .aux lessons/.aux appendix/.aux build
 
 # Reindent with latexindent per .latexindent.yaml. `conda install
 # latexindent.pl` puts the script and the perl modules it needs in the active

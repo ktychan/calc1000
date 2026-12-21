@@ -1,1 +1,1 @@
-../.latexmkrc
+do "../.latexmkrc";

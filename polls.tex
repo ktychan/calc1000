@@ -3,7 +3,7 @@
 
 \input{./beamer.tex.preamble}
 \usepackage{xr}
-\externaldocument[main-]{.aux/main}
+\externaldocument[main-]{\GNnotesjob}
 
 \title{Calculus 1000A}
 \date{Fall 2026}
@@ -79,7 +79,7 @@
 \end{poll}
 
 \begin{poll}
-  What is an effective starting step for Example~\ref{main-eg:trig-sin-arctan}?  Reflect on what we did in Example~\ref{main-eg:arctan-sqrt(3)/3}.
+  What is an effective starting step for Example~\ref{main-eg:trig-sin-arctan}?  Reflect on what we did in Example~\ref{main-eg:arctan-sqrt(3)/3}. \updatenote{preamble: \textbackslash externaldocument[main-]\{.aux/main\} -> \textbackslash externaldocument[main-]\{\textbackslash GNnotesjob\}; prints the same}
 
   \begin{enumerate}
     \item Calculate \(\arctan(2)\).
