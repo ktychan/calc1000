@@ -5,11 +5,7 @@
 \setbeamersize{text margin left=.5cm} 
 \setbeamersize{text margin right=.5cm} 
 
-% Lets a section of the deck live in its own file and still build on its own:
-% slides/<name>.tex is \documentclass[../slides.tex]{subfiles}.  subfiles also
-% rewrites the \input paths above when a subfile is compiled from slides/.
 \usepackage{subfiles}
-
 \usepackage[normalem]{ulem}
 \usepackage{enumitem}
 \usepackage{qrcode}
@@ -45,6 +41,30 @@
   progressbar=frametitle, % nice modern look
   % numbering=none,
 }
+
+% amsmath's \eqref sets the number in \normalfont, which is Fira Sans Light
+% here, so it looked thinner than the words around it in a frame title (bold,
+% i.e. Fira Sans Regular).  This one keeps the surrounding weight, as \ref does.
+\renewcommand{\eqref}[1]{\textup{(\ref{#1})}}
+
+%
+% math fonts
+%
+% Sans serif math to go with the slides' text, Fira Sans Light: the letters and
+% digits are Fira Sans Light itself, the symbols Pennstander Math ExtraLight,
+% whose strokes are as thin.  These replace the serif fonts that
+% typography.tex.preamble sets for the notes.  The integral stays Latin Modern:
+% Pennstander's is taller and pushes text off full slides.
+%
+% Each BoldFont is one weight heavier, for \boldmath.  Frame titles use it, since
+% they are Fira Sans Regular.
+\setmathfont{PennstanderMath-ExtraLight.otf}[BoldFont=PennstanderMath-Light.otf]
+\setmathfont[range=it/{latin,Latin,greek,Greek}->up]{FiraSans-LightItalic.otf}[BoldFont=FiraSans-Italic.otf]
+\setmathfont[range=up/{num,latin,Latin,greek,Greek}]{FiraSans-Light.otf}[BoldFont=FiraSans-Regular.otf]
+\setmathfont[range=\int]{Latin Modern Math}[BoldFont={Latin Modern Math}]
+\setmathrm{FiraSans-Light.otf}[BoldFont=FiraSans-Regular.otf]
+\setboldmathrm{FiraSans-Regular.otf}
+\addtobeamertemplate{frametitle}{\boldmath}{\unboldmath}
 
 %
 % geometry

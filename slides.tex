@@ -1,8 +1,9 @@
 %! Tex Program = lualatex
-\documentclass[aspectratio=169, 12pt, handout]{beamer}
+\documentclass[aspectratio=169, 12pt]{beamer}
 
 \input{./beamer.tex.preamble}
 \usetikzlibrary{decorations.pathreplacing,mindmap}
+
 % Overlay-aware TikZ keys: `visible on=<2->' hides a node or tree child
 % (and its connection) until that slide while keeping its space reserved.
 \tikzset{
@@ -13,6 +14,10 @@
 \usepackage{xr}
 \externaldocument[main-]{\GNnotesjob}
 
+% The look of the reference to the notes at the right of a frame title.  Titles
+% are bold (Fira Sans Regular); \mdseries takes the reference to Fira Sans Light.
+\newcommand{\titlereffont}{\footnotesize\mdseries\raggedleft}
+
 
 \title{Calculus 1000A}
 \date{Fall 2026}
@@ -21,16 +26,16 @@
 
 \setbeamertemplate{page number in head/foot}{}
 \metroset{numbering=none}
-% \beamerdefaultoverlayspecification{<+->}
 \begin{document}
 
 \begin{frame}
   \maketitle{}
 \end{frame}
 
-\setbeamercovered{transparent}
-\begin{frame} \frametitle{Welcome to Calc 1000A!}
+\begin{frame} \frametitle{Welcome to Calculus 1000A!}
+  \setbeamercovered{dynamic}
   \beamerdefaultoverlayspecification{<+->}
+
   \begin{enumerate}
     \item Roughly 2300 students, split across 8 sections.
     \item Shared assessments (quizzes, midterm and final exam).
@@ -40,7 +45,6 @@
   \bigskip
   \onslide<1->{Make sure you have the fillable notes on OWL. Libraries have printers if you want paper copies.}
 \end{frame}
-\setbeamercovered{invisible}
 
 \begin{frame}
   \frametitle{Class time}
@@ -157,8 +161,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Exponentials and logarithms\hfill{\parbox{1.5in}{\footnotesize\raggedleft Equation~\eqref{main-eq:log-formulas}\\on page~\pageref{main-eq:log-formulas}}}}
-  \updatenote{preamble: \textbackslash externaldocument[main-]\{.aux/main\} -> \textbackslash externaldocument[main-]\{\textbackslash GNnotesjob\}; prints the same}
+  \frametitle{Exponentials and logarithms\hfill{\parbox{1.5in}{\titlereffont Equation~\eqref{main-eq:log-formulas}\\on page~\pageref{main-eq:log-formulas}}}}
 
   \large
 
@@ -177,7 +180,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Summary for \(e^{x}\) and \(\ln(x)\) \hfill{\parbox{1.75in}{\footnotesize\raggedleft Equation~\eqref{main-eq:exp-change-of-base} (page~\pageref{main-eq:exp-change-of-base})\\Equation~\eqref{main-eq:log-formulas} (page~\pageref{main-eq:log-formulas})}}}
+  \frametitle{Summary for \(e^{x}\) and \(\ln(x)\) \hfill{\parbox{1.75in}{\titlereffont Equation~\eqref{main-eq:exp-change-of-base} on page~\pageref{main-eq:exp-change-of-base}\\Equation~\eqref{main-eq:log-formulas} on page~\pageref{main-eq:log-formulas}}}}
   Exponent rules: \(e^{a} e^{b} = e^{a+b}\) and \((e^{a})^{b} = e^{ab}\).
 
   \bigskip
@@ -195,7 +198,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Inverse functions\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:inverse}\\on page~\pageref{main-def:inverse}}}}
+  \frametitle{Inverse functions\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:inverse}\\on page~\pageref{main-def:inverse}}}}
 
   Given a function \(f\) whose domain is \(D\) and range is \(R\), its \hlmain{inverse function} (if it exists) is \hlsupp{the} function \(f^{-1}\) such that
   \[
@@ -228,7 +231,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Limit Laws (\(+, -, \times, \div\))\hfill{\parbox{1.25in}{\footnotesize\raggedleft Theorem~\ref{main-thm:limit-laws}\\on page~\pageref{main-thm:limit-laws}}}}
+  \frametitle{Limit Laws (\(+, -, \times, \div\))\hfill{\parbox{1.25in}{\titlereffont Theorem~\ref{main-thm:limit-laws}\\on page~\pageref{main-thm:limit-laws}}}}
 
   Suppose \(\lim_{x \to a} f(x)\) and \(\lim_{x \to a} g(x)\) \hlwarn{both exist}. Then
   \begin{enumerate}[label=(\arabic*)]
@@ -258,7 +261,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Three types of discontinuities\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:discontinuities}\\on page~\pageref{main-def:discontinuities}}}}
+  \frametitle{Three types of discontinuities\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:discontinuities}\\on page~\pageref{main-def:discontinuities}}}}
 
   \includegraphics{./standalones/plot-continuity}
 
@@ -266,7 +269,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Intermediate Value Theorem\hfill{\parbox{1.25in}{\footnotesize\raggedleft Theorem~\ref{main-thm:ivt}\\on page~\pageref{main-thm:ivt}}}}
+  \frametitle{Intermediate Value Theorem\hfill{\parbox{1.25in}{\titlereffont Theorem~\ref{main-thm:ivt}\\on page~\pageref{main-thm:ivt}}}}
 
   \faLightbulb{} IVT answers the yes-no question: Is it possible to find at least one solution to
   \[
@@ -278,7 +281,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Limits at infinity\hfill{\parbox{1.25in}{\footnotesize\raggedleft on page~\pageref{main-page:limits-at-infinity-strategy}}}}
+  \frametitle{Limits at infinity\hfill{\parbox{1.25in}{\titlereffont on page~\pageref{main-page:limits-at-infinity-strategy}}}}
 
   Let's say the variable in the limit is \(x\).
 
@@ -291,7 +294,7 @@
 
 
 \begin{frame}
-  \frametitle{Concepts associated to \(f'\)\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:derivative-at-a-point}\\on page~\pageref{main-def:derivative-at-a-point}}}}
+  \frametitle{Concepts associated to \(f'\)\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:derivative-at-a-point}\\on page~\pageref{main-def:derivative-at-a-point}}}}
 
   Focus on these two concepts when solving conceptual problems.
 
@@ -319,7 +322,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Differentiation Rules \hfill {\parbox{2in}{\footnotesize\raggedleft Differentiation Rules (1 of 3)\\on page~\pageref{main-thm:diff-rules-1}}}}
+  \frametitle{Differentiation Rules \hfill {\parbox{2in}{\titlereffont Differentiation Rules (1 of 3)\\on page~\pageref{main-thm:diff-rules-1}}}}
   \begin{multicols}{2}
     \begin{enumerate}[label=(\arabic*)]
       \item \(\frac{d}{dx} (\text{constant}) = 0\)
@@ -338,7 +341,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Differentiation Rules \hfill {\parbox{2in}{\footnotesize\raggedleft Differentiation Rules (2 of 3)\\on page~\pageref{main-thm:diff-rules-2}}}}
+  \frametitle{Differentiation Rules \hfill {\parbox{2in}{\titlereffont Differentiation Rules (2 of 3)\\on page~\pageref{main-thm:diff-rules-2}}}}
   If \(f\) and \(g\) are \hlwarn{differentiable} functions, then
   \[
     \begin{array}{rcll}
@@ -352,7 +355,7 @@
 \end{frame}
 
 \begin{frame}[t]
-  \frametitle{Differentiation Rules \hfill {\parbox{2in}{\footnotesize\raggedleft Differentiation Rules (3 of 3)\\on page~\pageref{main-thm:diff-rules-3}}}}
+  \frametitle{Differentiation Rules \hfill {\parbox{2in}{\titlereffont Differentiation Rules (3 of 3)\\on page~\pageref{main-thm:diff-rules-3}}}}
 
   \begin{enumerate}[itemsep=2ex]
     \item Learn WHEN we must use the chain rule.
@@ -415,7 +418,7 @@
 % \end{frame}
 
 % \begin{frame}
-%   \frametitle{Why plug stuff back into the curve\hfill{\parbox{1.25in}{\footnotesize\raggedleft Example~\ref{main-eg:implicit-vertical-tangent}\\on page~\pageref{main-eg:implicit-vertical-tangent}}}}
+%   \frametitle{Why plug stuff back into the curve\hfill{\parbox{1.25in}{\titlereffont Example~\ref{main-eg:implicit-vertical-tangent}\\on page~\pageref{main-eg:implicit-vertical-tangent}}}}
 
 %   The solution {\color{supp}\(y = 0\)} to \(\frac{dx}{dy} = 0\) tells us that vertical tangent lines occur at the \hlwarn{points of intersection} of {\color{supp}\(y = 0\)} and {\color{main}\(x^{2} + y^{2} = 25\)}.  
 
@@ -443,7 +446,7 @@
 % \end{frame}
 
 \begin{frame}
-  \frametitle{Logarithmic Differentiation\hfill{\parbox{1.25in}{\footnotesize\raggedleft Equation~\eqref{main-eq:derivative-of-ln-chain}\\on page~\pageref{main-eq:derivative-of-ln-chain}}}}
+  \frametitle{Logarithmic Differentiation\hfill{\parbox{1.25in}{\titlereffont Equation~\eqref{main-eq:derivative-of-ln-chain}\\on page~\pageref{main-eq:derivative-of-ln-chain}}}}
   \begin{enumerate}
     \item Take \(\ln(\cdots)\) on both sides and fully simplify.
     \item Implicitly differentiate.  Use
@@ -456,7 +459,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Critical number\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:critical-number}\\on page~\pageref{main-def:critical-number}}}}
+  \frametitle{Critical number\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:critical-number}\\on page~\pageref{main-def:critical-number}}}}
 
   A \hlmain{critical number} \(c\) is a constant in the domain of \(f(x)\) (but NOT an endpoint) if
   \[
@@ -487,7 +490,7 @@
 
   \only<3>{\includegraphics[page=3, width=\textwidth]{./standalones/plot-local-neighbourhoods}}
 
-  \only<3>{Find the largest and/or smallest function value at critical numbers and endpoints.}
+  \only<3>{Compare function values at critical numbers and endpoints.}
 \end{frame}
 
 \begin{frame}[t] \frametitle{Example~\ref{main-ex:critical-numbers}}
@@ -657,7 +660,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{The general strategy for finding absolute extrema\hfill{\parbox{1.25in}{\footnotesize\raggedleft on page~\pageref{main-page:extrema-strategy}}}}
+  \frametitle{The general strategy for finding absolute extrema\hfill{\parbox{1.25in}{\titlereffont on page~\pageref{main-page:extrema-strategy}}}}
 
   Let \(f(x)\) be a function defined over an interval \(I\).
 
@@ -683,7 +686,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Derivative Tests\hfill{\parbox{1.75in}{\footnotesize\raggedleft Theorem~\ref{main-thm:first-derivative-test} (page~\pageref{main-thm:first-derivative-test})\\Theorem~\ref{main-thm:second-derivative-test} (page~\pageref{main-thm:second-derivative-test})}}}
+  \frametitle{Derivative Tests\hfill{\parbox{1.75in}{\titlereffont Theorem~\ref{main-thm:first-derivative-test} on page~\pageref{main-thm:first-derivative-test}\\Theorem~\ref{main-thm:second-derivative-test} on page~\pageref{main-thm:second-derivative-test}}}}
 
   \begin{itemize}
     \item \(f'>0\) on \((a,b)\) means \(f\) is increasing on \((a,b)\).
@@ -745,7 +748,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Optimization\hfill{\parbox{1.25in}{\footnotesize\raggedleft on page~\pageref{main-page:optimization-strategy}}}}
+  \frametitle{Optimization\hfill{\parbox{1.25in}{\titlereffont on page~\pageref{main-page:optimization-strategy}}}}
 
   \begin{enumerate}
     \item Describe the objective variable as a single-variable function.
@@ -762,7 +765,7 @@
 \section{Integration}
 
 \begin{frame}
-  \frametitle{Antiderivatives\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:antiderivative}\\on page~\pageref{main-def:antiderivative}}}}
+  \frametitle{Antiderivatives\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:antiderivative}\\on page~\pageref{main-def:antiderivative}}}}
 
   If \({\color{supp} f(x)}\) and \({\color{main} F(x)}\) are related by
   \(\frac{d}{dx} \hlmain{F(x)} = \hlsupp{f(x)}\) for every \(x\) in the domain of \(f(x)\),
@@ -777,13 +780,13 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Indefinite Integrals\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:indefinite-integral}\\on page~\pageref{main-def:indefinite-integral}}}}
+  \frametitle{Indefinite Integrals\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:indefinite-integral}\\on page~\pageref{main-def:indefinite-integral}}}}
 
   All antiderivatives of \(f(x)\) have the form \[\underbrace{F(x)}_{\text{any one antiderivative}} + C.\]
 \end{frame}
 
 \begin{frame}
-  \frametitle{Riemann Sum\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:riemann-sum}\\on page~\pageref{main-def:riemann-sum}}}}
+  \frametitle{Riemann Sum\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:riemann-sum}\\on page~\pageref{main-def:riemann-sum}}}}
   \phantom{\(\int_{a}^{b} f(x) \;dx\) is the \hlsupp{net area} ``under'' \(f(x)\) from \(a\) to \(b\).}
 
   \[
@@ -792,7 +795,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{\onslide<2->{Definite integrals represent net area}\hfill{\parbox{1.25in}{\footnotesize\raggedleft Definition~\ref{main-def:definite-integral-net-area}\\on page~\pageref{main-def:definite-integral-net-area}}}}
+  \frametitle{\onslide<2->{Definite integrals represent net area}\hfill{\parbox{1.25in}{\titlereffont Definition~\ref{main-def:definite-integral-net-area}\\on page~\pageref{main-def:definite-integral-net-area}}}}
   \onslide<2->{
     \(\int_{a}^{b} f(x) \;dx\) is the \hlsupp{net area} ``under'' \(f(x)\) from \(a\) to \(b\).}
 
@@ -804,7 +807,7 @@
 \end{frame}
 
 \begin{frame}
-  \frametitle{Not so obvious properties of definite integrals\hfill{\parbox{1.75in}{\footnotesize\raggedleft Equation~\eqref{main-eq:definite-integral-flip} (page~\pageref{main-eq:definite-integral-flip})\\Equation~\eqref{main-eq:definite-integral-split} (page~\pageref{main-eq:definite-integral-split})}}}
+  \frametitle{Not so obvious properties of definite integrals\hfill{\parbox{1.75in}{\titlereffont Equation~\eqref{main-eq:definite-integral-flip} on page~\pageref{main-eq:definite-integral-flip}\\Equation~\eqref{main-eq:definite-integral-split} on page~\pageref{main-eq:definite-integral-split}}}}
 
   \begin{align*}
     \int_{a}^{b} f(x) \;dx &= - \int_{b}^{a} f(x) \;dx &&\text{(flip)}\\
@@ -829,7 +832,7 @@
 % \end{frame}
 
 \begin{frame}
-  \frametitle{Fundamental Theorem of Calculus \hfill{\parbox{1.75in}{\footnotesize\raggedleft Theorem~\ref{main-thm:ftc-part-one} (page~\pageref{main-thm:ftc-part-one})\\Theorem~\ref{main-thm:ftc-part-two} (page~\pageref{main-thm:ftc-part-two})}}}
+  \frametitle{Fundamental Theorem of Calculus \hfill{\parbox{1.75in}{\titlereffont Theorem~\ref{main-thm:ftc-part-one} on page~\pageref{main-thm:ftc-part-one}\\Theorem~\ref{main-thm:ftc-part-two} on page~\pageref{main-thm:ftc-part-two}}}}
 
   Suppose \(f(x)\) is continuous.
 
@@ -841,7 +844,7 @@
 
 
 \begin{frame}
-  \frametitle{Substitution for integrals\hfill{\parbox{1.75in}{\footnotesize\raggedleft Equation~\eqref{main-eq:sub-indefinite} (page~\pageref{main-eq:sub-indefinite})\\Equation~\eqref{main-eq:sub-definite} (page~\pageref{main-eq:sub-definite})}}}
+  \frametitle{Substitution for integrals\hfill{\parbox{1.75in}{\titlereffont Equation~\eqref{main-eq:sub-indefinite} on page~\pageref{main-eq:sub-indefinite}\\Equation~\eqref{main-eq:sub-definite} on page~\pageref{main-eq:sub-definite}}}}
 
   Substitute \({\color{main}u = g(x)}\) and \(\color{supp} g'(x)\;dx = du\).
   Remember that \(g'\) is \emph{calculated} from the \emph{choice} for \(g\).
@@ -859,8 +862,6 @@
   \[
     \text{area} = \int_{\text{left}}^{\text{right}}  (\text{upper}) - (\text{lower})  \; dx
   \]
-
-  TODO: add when to integrate with respect to \(y\)
 
   If integrating with respect to \(y\), then
   \[
