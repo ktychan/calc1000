@@ -1,7 +1,13 @@
 % vim: ft=tex
 
 \input{./tikz.tex.preamble}
+% The decks' fonts, sans serif text and math, and \eqref in the surrounding
+% weight: the slides option of guidednotes-typography.sty.
+\PassOptionsToPackage{slides}{guidednotes-typography}
 \input{./typography.tex.preamble}
+% Figures from standalones/ are read from their slide copies, NAME-slides.pdf,
+% set in the same fonts.
+\GNslidefigures
 \setbeamersize{text margin left=.5cm} 
 \setbeamersize{text margin right=.5cm} 
 
@@ -42,28 +48,11 @@
   % numbering=none,
 }
 
-% amsmath's \eqref sets the number in \normalfont, which is Fira Sans Light
-% here, so it looked thinner than the words around it in a frame title (bold,
-% i.e. Fira Sans Regular).  This one keeps the surrounding weight, as \ref does.
-\renewcommand{\eqref}[1]{\textup{(\ref{#1})}}
-
 %
 % math fonts
 %
-% Sans serif math to go with the slides' text, Fira Sans Light: the letters and
-% digits are Fira Sans Light itself, the symbols Pennstander Math ExtraLight,
-% whose strokes are as thin.  These replace the serif fonts that
-% typography.tex.preamble sets for the notes.  The integral stays Latin Modern:
-% Pennstander's is taller and pushes text off full slides.
-%
-% Each BoldFont is one weight heavier, for \boldmath.  Frame titles use it, since
-% they are Fira Sans Regular.
-\setmathfont{PennstanderMath-ExtraLight.otf}[BoldFont=PennstanderMath-Light.otf]
-\setmathfont[range=it/{latin,Latin,greek,Greek}->up]{FiraSans-LightItalic.otf}[BoldFont=FiraSans-Italic.otf]
-\setmathfont[range=up/{num,latin,Latin,greek,Greek}]{FiraSans-Light.otf}[BoldFont=FiraSans-Regular.otf]
-\setmathfont[range=\int]{Latin Modern Math}[BoldFont={Latin Modern Math}]
-\setmathrm{FiraSans-Light.otf}[BoldFont=FiraSans-Regular.otf]
-\setboldmathrm{FiraSans-Regular.otf}
+% Frame titles are Fira Sans Regular, so their math is in the bold math
+% version, one weight heavier than the body's (see guidednotes-typography.sty).
 \addtobeamertemplate{frametitle}{\boldmath}{\unboldmath}
 
 %
