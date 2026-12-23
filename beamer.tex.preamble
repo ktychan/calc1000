@@ -98,16 +98,3 @@
   \endgroup
 }
 
-
-\newenvironment{iclicker}{
-  \begingroup
-  \setbeamertemplate{background canvas}{
-    \begin{tikzpicture}[overlay, remember picture]
-      \node[main!10, anchor=south] at (current page.south) {\resizebox{\textwidth}{!}{iClicker}};
-    \end{tikzpicture}    
-  }
-  \begin{frame}
-}{
-  \end{frame}
-  \endgroup
-}
